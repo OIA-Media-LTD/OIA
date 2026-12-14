@@ -160,13 +160,12 @@ nav.main a:hover{color:#fff;background:var(--panel)}
 .trusted::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent)}
 .trusted p{font-size:14px;font-weight:600;color:var(--dim);text-align:center;margin-bottom:22px}
 .marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.track{display:flex;gap:clamp(40px,6vw,88px);width:max-content;align-items:center;animation:marq 32s linear infinite}
+.track{display:flex;gap:clamp(40px,6vw,88px);width:max-content;align-items:center;animation:marq 60s linear infinite}
 .marq:hover .track{animation-play-state:paused}
 @keyframes marq{to{transform:translateX(-50%)}}
 .logo{display:flex;align-items:center;height:48px;flex:none;opacity:.85;transition:opacity .2s}
 .logo:hover{opacity:1}
 .logo img{height:40px;width:auto;max-width:170px;object-fit:contain;filter:brightness(0) invert(1)}
-.logo img[src$="loire.png"]{height:26px}
 .logo .wm{font-size:24px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;white-space:nowrap}
 .logo .wm small{display:block;font-size:10px;letter-spacing:.2em;font-weight:600;color:var(--dim);margin-top:2px}
 @media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.track [aria-hidden]{display:none}}
@@ -569,11 +568,20 @@ const clients=[
  {name:"Mentality",ind:"Clinic",where:"UAE",logo:"assets/clients/mentality.png"},
  {name:"Edutudy",ind:"Education",where:"Turkey",logo:"assets/clients/edutudy.png"},
  {name:"Allemny",ind:"Education",where:"Kuwait",logo:"assets/clients/allemny.png"},
- {name:"Loiré",logo:"assets/clients/loire.png",stripOnly:true}
+ {name:"Loiré",logo:"assets/clients/loire.png",h:26,stripOnly:true},
+ {name:"Qimam Care",logo:"assets/clients/qimam.png",h:44,stripOnly:true},
+ {name:"Almaa",logo:"assets/clients/almaa.png",h:30,stripOnly:true},
+ {name:"Dominance Men",logo:"assets/clients/dominance.png",h:24,stripOnly:true},
+ {name:"Libsa",logo:"assets/clients/libsa.png",h:20,stripOnly:true},
+ {name:"Anime Club",logo:"assets/clients/animeclub.png",h:28,stripOnly:true},
+ {name:"Prof. Talaat Elsamny",logo:"assets/clients/drtalaat.png",h:46,stripOnly:true},
+ {name:"Zain Dentofacial Clinic",logo:"assets/clients/zain.png",h:40,stripOnly:true},
+ {name:"Nafs",logo:"assets/clients/nafs.png",h:36,stripOnly:true},
+ {name:"Xplain",logo:"assets/clients/xplain.png",h:42,stripOnly:true}
 ];
-const mark=c=>c.logo?`<img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy">`:`<span class="wm">${esc(c.name)}</span>`;
-const one=clients.map(c=>`<div class="logo" title="${esc(c.name)}">${mark(c)}</div>`).join("");
-document.getElementById("track").innerHTML=one+one+one+`<div aria-hidden="true" style="display:contents">${one+one+one}</div>`;
+const mark=(c,strip)=>c.logo?`<img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy"${strip&&c.h?` style="height:${c.h}px"`:""}>`:`<span class="wm">${esc(c.name)}</span>`;
+const one=clients.map(c=>`<div class="logo" title="${esc(c.name)}">${mark(c,1)}</div>`).join("");
+document.getElementById("track").innerHTML=one+`<div aria-hidden="true" style="display:contents">${one}</div>`;
 document.getElementById("clients").innerHTML=clients.filter(c=>!c.stripOnly).map(c=>`<div class="cl rv"><div class="lg">${mark(c)}</div><h3 class="cn">${esc(c.name)}</h3><p>${esc(c.ind)} · ${esc(c.where)}</p></div>`).join("");
 
 const team=[["Omar Umran","CEO and founder","assets/team/omar.webp"],["Abdelrahman M.","Sales","assets/team/abdelrahman.webp"]];
