@@ -115,9 +115,21 @@ nav.main a:hover{color:#fff;background:var(--panel)}
 .dpos span{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft)}
 .dbar{width:100%;height:4px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
 .dbar i{display:block;height:100%;width:0;background:#fff;border-radius:9px;transition:width .5s ease}
-.dall{display:flex;width:max-content;margin:18px auto 0;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:var(--panel);transition:background .2s,transform .2s}
-.dall:hover{background:var(--panel2);transform:translateY(-1px)}
-.dall span{transition:transform .2s}.dall:hover span{transform:translateX(4px)}
+.dall{position:relative;display:flex;width:max-content;max-width:100%;margin:20px auto 0;align-items:center;gap:14px;padding:10px 10px 10px 14px;border-radius:999px;text-decoration:none;color:#fff;background:linear-gradient(var(--deep),var(--deep)) padding-box,linear-gradient(120deg,rgba(255,255,255,.55),rgba(0,208,132,.9),rgba(61,99,255,.6)) border-box;border:1.5px solid transparent;box-shadow:0 10px 30px rgba(0,208,132,.18);transition:transform .25s,box-shadow .25s}
+.dall:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,208,132,.32)}
+.dmini{width:36px;height:36px;flex:none;transform:rotate(-90deg)}
+.dmini circle{fill:none;stroke-width:4.5;stroke-linecap:round}
+.dmini .m0{stroke:rgba(255,255,255,.12)}
+.dmini .m1{stroke:var(--signal);stroke-dasharray:66 88;stroke-dashoffset:-16}
+.dmini .m2{stroke:#fff;stroke-dasharray:10 88}
+.dall:hover .dmini{animation:spin 1.2s cubic-bezier(.3,.7,.2,1)}
+@keyframes spin{to{transform:rotate(270deg)}}
+.dtx{display:grid;line-height:1.2;text-align:left}
+.dtx b{font-size:15px;font-weight:700}
+.dtx small{font-size:12px;color:var(--soft);font-weight:500}
+.dgo{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--signal);color:var(--navy);margin-left:6px;transition:transform .25s}
+.dall:hover .dgo{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.dall:hover .dmini{animation:none}}
 .dctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px}
 .nb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
 .nb:hover{background:var(--panel2);transform:scale(1.06)}
@@ -338,7 +350,7 @@ footer{background:#041640;color:var(--dim);font-size:13px;padding-block:36px 40p
         <div class="dpos"><span id="dcount">1 / 14</span><div class="dbar"><i id="dbar"></i></div></div>
         <button type="button" class="nb" id="dnext" aria-label="Next result"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <a class="dall" href="#results">See all results with dashboards <span aria-hidden="true">→</span></a>
+      <a class="dall" href="#results"><svg class="dmini" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" class="m0"/><circle cx="18" cy="18" r="14" class="m1"/><circle cx="18" cy="18" r="14" class="m2"/></svg><span class="dtx"><b>See all 14 results</b><small>Real dashboards, real numbers</small></span><span class="dgo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div>
   <div class="trusted wrap" aria-labelledby="trh">
