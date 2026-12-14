@@ -166,6 +166,7 @@ nav.main a:hover{color:#fff;background:var(--panel)}
 .logo{display:flex;align-items:center;height:48px;flex:none;opacity:.85;transition:opacity .2s}
 .logo:hover{opacity:1}
 .logo img{height:40px;width:auto;max-width:170px;object-fit:contain;filter:brightness(0) invert(1)}
+.logo img[src$="loire.png"]{height:26px}
 .logo .wm{font-size:24px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;white-space:nowrap}
 .logo .wm small{display:block;font-size:10px;letter-spacing:.2em;font-weight:600;color:var(--dim);margin-top:2px}
 @media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.track [aria-hidden]{display:none}}
@@ -567,12 +568,13 @@ const clients=[
  {name:"Sajem",ind:"Fragrances",where:"KSA",logo:"assets/clients/sajem.png"},
  {name:"Mentality",ind:"Clinic",where:"UAE",logo:"assets/clients/mentality.png"},
  {name:"Edutudy",ind:"Education",where:"Turkey",logo:"assets/clients/edutudy.png"},
- {name:"Allemny",ind:"Education",where:"Kuwait",logo:"assets/clients/allemny.png"}
+ {name:"Allemny",ind:"Education",where:"Kuwait",logo:"assets/clients/allemny.png"},
+ {name:"Loiré",logo:"assets/clients/loire.png",stripOnly:true}
 ];
 const mark=c=>c.logo?`<img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy">`:`<span class="wm">${esc(c.name)}</span>`;
 const one=clients.map(c=>`<div class="logo" title="${esc(c.name)}">${mark(c)}</div>`).join("");
 document.getElementById("track").innerHTML=one+one+one+`<div aria-hidden="true" style="display:contents">${one+one+one}</div>`;
-document.getElementById("clients").innerHTML=clients.map(c=>`<div class="cl rv"><div class="lg">${mark(c)}</div><h3 class="cn">${esc(c.name)}</h3><p>${esc(c.ind)} · ${esc(c.where)}</p></div>`).join("");
+document.getElementById("clients").innerHTML=clients.filter(c=>!c.stripOnly).map(c=>`<div class="cl rv"><div class="lg">${mark(c)}</div><h3 class="cn">${esc(c.name)}</h3><p>${esc(c.ind)} · ${esc(c.where)}</p></div>`).join("");
 
 const team=[["Omar Umran","CEO and founder","assets/team/omar.webp"],["Abdelrahman M.","Sales","assets/team/abdelrahman.webp"]];
 const ini=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
