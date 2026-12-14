@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Brand Consultation · OIA Media</title>
+<meta name="claude:search" content="OIA Media's guided booking page for a free 1-hour brand consultation with Omar Umran. Four simple steps with an interactive progress bar: pick a day, pick a time, add your details, then confirm on WhatsApp. Navy page, white card, Montserrat.">
+<link rel="canonical" href="https://oiamedia.com/booking.html">
+<meta property="og:title" content="Free Brand Consultation · OIA Media">
+<meta property="og:image" content="https://oiamedia.com/assets/og.jpg">
+<meta name="description" content="Book a free 1-hour consultation for your brand with OIA Media in under a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, quick, one question per screen
+   IDEA   a guided booking that feels like a conversation, faster than Calendly
+   PICTURE a progress bar that fills as the client moves through four short steps
+   COLOUR OIA Navy page, white card, OIA Blue for choices, Signal green for done
+   TYPE   Montserrat only */
+:root{color-scheme:dark;--navy:#08286A;--blue:#0F3BF5;--tint:#E7ECFE;--ink:#0A0A0A;--slate:#5B6170;--line:#e4e6ee;--signal:#00D084;--r:28px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:radial-gradient(1000px 600px at 85% 0%,rgba(61,99,255,.5),transparent 60%),var(--navy);color:#fff;font:16px/1.5 Montserrat,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1080px;margin:0 auto;padding:18px max(16px,4vw)}
+.lock{display:flex;align-items:center;gap:7px;font-weight:300;font-size:21px;text-decoration:none}
+.lock img{height:20px;width:auto}
+.back{font-size:14px;font-weight:600;color:#c9d3ee;text-decoration:none}
+.back:hover{color:#fff}
+.page{max-width:1080px;margin:0 auto;padding:4px max(16px,4vw) 48px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+
+/* left: who and what */
+.host{position:sticky;top:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:28px}
+.host .me{display:flex;align-items:center;gap:14px}
+.host .me img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px rgba(255,255,255,.16)}
+.host .me b{display:block;font-size:16px}
+.host .me span{font-size:13px;color:#c9d3ee}
+.host h1{font-size:28px;line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:22px 0 10px}
+.price{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:rgba(0,208,132,.14);color:var(--signal);padding:6px 12px;border-radius:999px}
+.price s{color:#8f9cc4;font-weight:600}
+.host p{font-size:14px;color:#c9d3ee;margin:16px 0 0}
+.host p b{color:#fff}
+.gets{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.gets li{position:relative;padding-left:26px;font-size:14px;font-weight:600}
+.gets li::before{content:"";position:absolute;left:3px;top:5px;width:11px;height:6px;border-left:2.5px solid var(--signal);border-bottom:2.5px solid var(--signal);transform:rotate(-45deg)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.facts span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
+
+/* right: the booking card */
+.card{background:#fff;color:var(--ink);border-radius:var(--r);box-shadow:0 40px 100px rgba(0,0,0,.35)}
+
+/* progress bar */
+.prog{padding:24px 28px 20px;border-bottom:1px solid var(--line)}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.ptop b{font-size:13px;color:var(--slate);font-weight:600}
+.ptop span{font-size:13px;font-weight:700;color:var(--blue)}
+.track{position:relative;height:8px;border-radius:99px;background:#eef0f6;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),#3d63ff 60%,var(--signal));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:shine 2.2s ease-in-out infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px;list-style:none;padding:0}
+.steps button{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:4px 0;cursor:default;color:#a3a8b8;font-size:12px;font-weight:700}
+.steps i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;border:2px solid #dfe2ec;background:#fff;transition:all .3s}
+.steps .on{color:var(--ink)}
+.steps .on i{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 5px rgba(15,59,245,.12);animation:pop .4s}
+.steps .ok{color:var(--ink);cursor:pointer}
+.steps .ok i{background:var(--signal);border-color:var(--signal);color:#fff}
+.steps .ok:hover i{transform:scale(1.08)}
+.steps .ok em{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.steps em{display:none}
+@keyframes pop{50%{transform:scale(1.15)}}
+
+/* panes */
+.pane{display:none;padding:28px}
+.pane.on{display:block;animation:slide .35s ease-out}
+.pane.on.backward{animation-name:slideb}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}}
+@keyframes slideb{from{opacity:0;transform:translateX(-24px)}}
+.pane h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em;font-weight:800;margin:0}
+.pane .hint{color:var(--slate);font-size:14px;margin:6px 0 20px}
+
+/* step 1: days */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+:where(.card button){color:inherit}
+.day{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:18px;padding:14px 8px;cursor:pointer;text-align:center;transition:transform .15s,border-color .15s,box-shadow .15s}
+.day:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,59,245,.12)}
+.day small{display:block;font-size:12px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.06em}
+.day b{display:block;font-size:28px;font-weight:800;line-height:1.15;margin:2px 0}
+.day span{font-size:12px;font-weight:600;color:var(--slate)}
+.day .tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:var(--blue);background:var(--tint);border-radius:99px;padding:2px 8px}
+.day.sel{border-color:var(--blue);background:var(--blue);color:#fff}
+.day.sel small,.day.sel span{color:#dfe6fa}
+.more{margin-top:16px;background:none;border:0;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer;padding:8px 0}
+
+/* step 2: times */
+.tzline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--slate);margin:-8px 0 18px}
+.tzline select{font:600 14px Montserrat,Arial,sans-serif;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#fff;color:var(--ink)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.time{min-height:56px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:16px;font-size:16px;font-weight:700;cursor:pointer;transition:all .15s}
+.time:hover{background:var(--tint)}
+.time.sel{background:var(--blue);color:#fff}
+.bk{margin-top:22px;background:none;border:0;color:var(--slate);font-weight:600;font-size:14px;cursor:pointer;padding:8px 0}
+.bk:hover{color:var(--ink)}
+
+/* step 3: details */
+.chosen{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--tint);color:var(--navy);border-radius:16px;padding:14px 16px;font-weight:700;font-size:15px;margin-bottom:20px}
+.chosen button{background:none;border:0;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+form{display:grid;gap:16px}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.field label span{font-weight:500;color:var(--slate)}
+input,textarea,select.in{font:16px Montserrat,Arial,sans-serif;border:1.5px solid #d6d9e3;border-radius:14px;padding:13px 15px;min-height:52px;width:100%;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select.in:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgba(15,59,245,.12)}
+input.good{border-color:var(--signal)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.spend{display:flex;flex-wrap:wrap;gap:8px}
+.spend button{font:600 14px Montserrat,Arial,sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.spend button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.ig{position:relative}
+.ig span{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--slate);pointer-events:none}
+.ig input{padding-left:34px}
+.phone{position:relative;display:flex;gap:8px}
+.cc{flex:none;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 12px 0 14px;border:1.5px solid #d6d9e3;border-radius:14px;background:#fff;color:var(--ink);font:700 15px Montserrat,Arial,sans-serif;cursor:pointer}
+.cc:hover,.cc[aria-expanded=true]{border-color:var(--blue)}
+.cc svg{color:var(--slate)}
+.fl{font-size:20px;line-height:1}
+.phone>input{flex:1}
+.ccpop{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:min(340px,100%);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(8,40,106,.2);padding:8px}
+.ccpop[hidden]{display:none}
+.ccpop input{min-height:44px;font-size:15px;margin-bottom:6px}
+#cclist{list-style:none;margin:0;padding:0;max-height:260px;overflow-y:auto}
+#cclist li{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:10px;cursor:pointer;font-size:15px;color:var(--ink)}
+#cclist li span:nth-child(2){flex:1}
+#cclist li small{color:var(--slate);font-weight:600;font-size:14px}
+#cclist li:hover,#cclist li.act{background:var(--tint)}
+#cclist li[aria-selected=true]{font-weight:700}
+#cclist .sep{height:1px;background:var(--line);margin:6px 4px;padding:0;pointer-events:none}
+.auto{font-size:12px;color:var(--slate);margin-top:6px;min-height:1em}
+#optbox{display:grid;gap:16px}#optbox[hidden]{display:none}
+.opt{background:none;border:0;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer;padding:0;justify-self:start}
+.err{color:#d2461b;font-size:14px;font-weight:600;margin:0;min-height:1.2em}
+.btn{min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(15,59,245,.3)}
+.btn.wa{background:#25D366;color:#06301a}
+.btn.wa:hover{box-shadow:0 12px 28px rgba(37,211,102,.35)}
+.btn.full{width:100%}
+
+/* step 4: confirm */
+.done{text-align:center;max-width:480px;margin:0 auto}
+.tick{width:76px;height:76px;border-radius:50%;background:var(--signal);display:grid;place-items:center;margin:4px auto 16px;animation:pop .5s}
+.tick svg{width:38px;height:38px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sum{margin:20px 0;text-align:left;border:1px solid var(--line);border-radius:18px;padding:6px 18px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum div:last-child{border-bottom:0}
+.sum dt{color:var(--slate);font-weight:600}
+.sum dd{margin:0;font-weight:700;text-align:right}
+.small{font-size:13px;color:var(--slate);margin-top:14px}
+.foot{max-width:1080px;margin:0 auto 40px;padding-inline:max(16px,4vw);font-size:13px;color:#8f9cc4;text-align:center}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr)}.host{position:static}.host h1{font-size:24px;margin-top:16px}}
+@media(max-width:560px){.pane,.prog{padding-inline:18px}.row2{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(3,minmax(0,1fr))}.times{grid-template-columns:repeat(2,minmax(0,1fr))}.steps button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="lock" href="index.html" aria-label="OIA Media home"><img src="assets/logo-white.png" alt="OIA" width="600" height="305"><span>Media</span></a>
+  <a class="back" href="index.html">← Back to website</a>
+</header>
+
+<div class="page">
+  <aside class="host">
+    <div class="me"><img src="assets/team/omar-small.webp" alt="" width="160" height="160"><div><b>Omar Umran</b><span>CEO and founder, OIA Media</span></div></div>
+    <h1>1-Hour Free Consultation</h1>
+    <span class="price"><s>$50</s> Free</span>
+    <p>This session is usually priced at <b>$50 USD</b>, but we're <b>making it free</b> as a special exception to review your brand and explore whether there's a potential partnership with our agency.</p>
+    <p>We'll also provide real value by sharing suggestions and practical ideas to help <b>solve your brand's challenges</b>. The call is designed to understand your business, discuss opportunities, and see how we can support your growth.</p>
+    <ul class="gets">
+      <li>A review of your brand and its challenges</li>
+      <li>Practical suggestions you can use</li>
+      <li>Where your growth opportunities are</li>
+    </ul>
+    <div class="facts"><span>1 hour</span><span>Video call</span><span>No cost</span></div>
+  </aside>
+
+  <main class="card" aria-labelledby="ptitle">
+    <div class="prog">
+      <div class="ptop"><b id="ptitle">Book your free call</b><span id="pcount">Step 1 of 4</span></div>
+      <div class="track" role="progressbar" aria-label="Booking progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div class="fill" id="fill"></div></div>
+      <ol class="steps" id="steps">
+        <li><button type="button" data-s="1"><i>1</i>Day<em id="e1"></em></button></li>
+        <li><button type="button" data-s="2"><i>2</i>Time<em id="e2"></em></button></li>
+        <li><button type="button" data-s="3"><i>3</i>Details<em id="e3"></em></button></li>
+        <li><button type="button" data-s="4"><i>4</i>Confirm<em id="e4"></em></button></li>
+      </ol>
+    </div>
+
+    <section class="pane on" id="p1" aria-labelledby="h1t">
+      <h2 id="h1t" tabindex="-1">Which day works for you?</h2>
+      <p class="hint">Pick a day and we'll show the free times.</p>
+      <div class="days" id="days"></div>
+      <button type="button" class="more" id="more">Show more days ↓</button>
+    </section>
+
+    <section class="pane" id="p2" aria-labelledby="h2t">
+      <h2 id="h2t" tabindex="-1">Pick a time</h2>
+      <p class="hint" id="dlabel"></p>
+      <div class="tzline"><span>Times shown in</span><select id="tz" aria-label="Time zone"></select></div>
+      <div class="times" id="times"></div>
+      <button type="button" class="bk" data-go="1">← Change day</button>
+    </section>
+
+    <section class="pane" id="p3" aria-labelledby="h3t">
+      <h2 id="h3t" tabindex="-1">Tell us about you</h2>
+      <p class="hint">Just four quick things.</p>
+      <div class="chosen"><span id="chosen"></span><button type="button" data-go="2">Change</button></div>
+      <form id="bform" novalidate>
+        <div class="row2">
+          <div class="field"><label for="b-name">Your name</label><input id="b-name" autocomplete="name" required></div>
+          <div class="field"><label for="b-brand">Brand name</label><input id="b-brand" autocomplete="organization" required></div>
+        </div>
+        <div class="field"><label for="b-ig">Brand Instagram</label><div class="ig"><span aria-hidden="true">@</span><input id="b-ig" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="yourbrand" required aria-describedby="ighelp"></div><p class="auto" id="ighelp">Your username, or paste the profile link.</p></div>
+        <div class="field"><label for="b-phone">WhatsApp number</label>
+          <div class="phone">
+            <button type="button" class="cc" id="cc" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code"><span class="fl" id="ccflag"></span><span id="cccode"></span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <input id="b-phone" type="tel" inputmode="tel" autocomplete="tel-national" required>
+            <div class="ccpop" id="ccpop" hidden>
+              <input id="ccq" type="search" placeholder="Search country or code" aria-label="Search country" autocomplete="off">
+              <ul id="cclist" role="listbox" aria-label="Countries"></ul>
+            </div>
+          </div>
+          <p class="auto" id="ccnote" aria-live="polite"></p>
+        </div>
+        <button type="button" class="opt" id="optbtn" aria-expanded="false">+ Add more about your brand <span style="font-weight:500;color:var(--slate)">(optional)</span></button>
+        <div id="optbox" hidden>
+          <div class="field"><label>Monthly ad spend</label><div class="spend" id="spend" role="group" aria-label="Monthly ad spend"><button type="button" aria-pressed="false">Not yet</button><button type="button" aria-pressed="false">Under $2K</button><button type="button" aria-pressed="false">$2K to $10K</button><button type="button" aria-pressed="false">$10K to $50K</button><button type="button" aria-pressed="false">$50K+</button></div></div>
+          <div class="field"><label for="b-msg">What would you like to grow?</label><textarea id="b-msg" rows="3"></textarea></div>
+          <div class="field"><label for="b-email">Email <span>(optional)</span></label><input id="b-email" type="email" autocomplete="email"></div>
+        </div>
+        <p class="err" id="berr" role="alert"></p>
+        <button class="btn full" type="submit">Continue →</button>
+      </form>
+    </section>
+
+    <section class="pane" id="p4" aria-labelledby="h4t">
+      <div class="done">
+        <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+        <h2 id="h4t" tabindex="-1">One tap to confirm</h2>
+        <p class="hint">Send your booking on WhatsApp and we'll reply with the call link.</p>
+        <dl class="sum" id="sum"></dl>
+        <a class="btn wa full" id="wa" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Confirm on WhatsApp</a>
+        <p class="small" id="sent" hidden>Sent? You're all set. See you on the call.</p>
+        <button type="button" class="bk" data-go="3">← Edit details</button>
+      </div>
+    </section>
+  </main>
+</div>
+<p class="foot">Available Sunday to Thursday, 3:30 to 6:30 pm Cairo time.</p>
+
+<script>
+{
+const HOST="Africa/Cairo",FIRST=15*60+30,LAST=18*60+30,STEP=30,NOTICE_H=4,WA="201015870312";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const offset=(tz,d)=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(d).map(x=>[x.type,x.value]));return Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)-d.getTime())/60000)};
+const cairo=(y,m,d,h,mi)=>{const g=new Date(Date.UTC(y,m,d,h,mi));return new Date(g.getTime()-offset(HOST,g)*60000)};
+const local=Intl.DateTimeFormat().resolvedOptions().timeZone||HOST;
+const zones=[[local,local.split("/").pop().replace(/_/g," ")+" (your time)"],["Africa/Cairo","Cairo"],["Asia/Riyadh","Riyadh"],["Asia/Dubai","Dubai"],["Asia/Kuwait","Kuwait"],["Europe/London","London"]].filter((z,i,a)=>a.findIndex(x=>x[0]===z[0])===i);
+$("tz").innerHTML=zones.map(z=>`<option value="${esc(z[0])}">${esc(z[1])}</option>`).join("");
+let tz=zones[0][0];
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const slotsFor=day=>{const w=day.getDay();if(w===5||w===6)return[];const out=[];for(let t=FIRST;t<=LAST;t+=STEP){const at=cairo(day.getFullYear(),day.getMonth(),day.getDate(),Math.floor(t/60),t%60);if(at.getTime()>=now.getTime()+NOTICE_H*3600e3)out.push(at)}return out};
+const avail=[];for(let i=0;avail.length<30&&i<90;i++){const d=new Date(today);d.setDate(d.getDate()+i);if(slotsFor(d).length)avail.push(d)}
+let shown=9;
+const st={step:1,done:0,day:null,slot:null,spend:""};
+const fT=d=>d.toLocaleTimeString("en-US",{timeZone:tz,hour:"numeric",minute:"2-digit"});
+const fD=d=>d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+const fS=d=>d.toLocaleDateString("en-US",{weekday:"short",day:"numeric",month:"short"});
+const fFull=(d,z=tz)=>d.toLocaleString("en-US",{timeZone:z,weekday:"long",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"});
+const zn=()=>zones.find(z=>z[0]===tz)[1];
+
+/* progress bar: fill moves with the step, finished steps turn green and can be clicked to go back */
+const progress=()=>{
+ const pct=[0,8,38,68,100][st.step]+(st.step===3?Math.min(24,filled()*6):0);
+ $("fill").style.width=pct+"%";$("bar").setAttribute("aria-valuenow",String(Math.round(pct)));
+ $("pcount").textContent=st.step<4?`Step ${st.step} of 4`:"Last step";
+ document.querySelectorAll("#steps button").forEach(b=>{const n=+b.dataset.s;b.className=n===st.step?"on":n<=st.done&&n<st.step?"ok":"";b.disabled=!(n<=st.done&&n!==st.step);b.querySelector("i").textContent=b.className==="ok"?"✓":n;if(n===st.step)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+ $("e1").textContent=st.day&&st.step!==1?fS(st.day):"";
+ $("e2").textContent=st.slot&&st.step!==2?fT(st.slot):"";
+ $("e3").textContent=st.done>=3&&st.step!==3?$("b-name").value.trim().split(" ")[0]:"";
+};
+const filled=()=>["b-name", "b-brand", "b-ig", "b-phone"].filter(id=>$(id).value.trim()).length;
+const go=(n,back)=>{const prev=st.step;st.step=n;["p1","p2","p3","p4"].forEach((id,i)=>{const p=$(id);p.classList.toggle("on",i===n-1);p.classList.toggle("backward",!!(back||n<prev))});
+ if(n===2)renderTimes();if(n===3){$("chosen").textContent=fFull(st.slot)+" · "+zn()}
+ progress();const h=$("h"+n+"t");if(h)h.focus({preventScroll:true});
+ const c=document.querySelector(".card").getBoundingClientRect();if(c.top<0||c.top>innerHeight*.5)window.scrollTo({top:scrollY+c.top-16,behavior:"smooth"})};
+document.querySelectorAll("#steps button").forEach(b=>b.addEventListener("click",()=>{if(!b.disabled)go(+b.dataset.s,true)}));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.go,true)));
+
+/* step 1 */
+const renderDays=()=>{
+ const t1=new Date(today);t1.setDate(t1.getDate()+1);
+ $("days").innerHTML=avail.slice(0,shown).map((d,i)=>{const tag=+d===+today?"Today":+d===+t1?"Tomorrow":"";const n=slotsFor(d).length;
+  return `<button type="button" class="day${st.day&&+d===+st.day?" sel":""}" data-i="${i}" aria-label="${esc(fD(d))}, ${n} times free"><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small><b>${d.getDate()}</b><span>${d.toLocaleDateString("en-US",{month:"short"})}</span>${tag?`<br><span class="tag">${tag}</span>`:""}</button>`}).join("");
+ $("more").hidden=shown>=avail.length;
+};
+$("days").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;const d=avail[+b.dataset.i];if(!st.day||+d!==+st.day)st.slot=null;st.day=d;st.done=Math.max(st.done,1);renderDays();setTimeout(()=>go(2),180)});
+$("more").addEventListener("click",()=>{shown+=9;renderDays()});
+
+/* step 2 */
+const renderTimes=()=>{$("dlabel").textContent=fD(st.day);
+ $("times").innerHTML=slotsFor(st.day).map((t,i)=>`<button type="button" class="time${st.slot&&+t===+st.slot?" sel":""}" data-i="${i}">${esc(fT(t))}</button>`).join("")};
+$("times").addEventListener("click",e=>{const b=e.target.closest(".time");if(!b)return;st.slot=slotsFor(st.day)[+b.dataset.i];st.done=Math.max(st.done,2);renderTimes();setTimeout(()=>go(3),180)});
+$("tz").addEventListener("change",e=>{tz=e.target.value;renderTimes();progress()});
+
+/* step 3 */
+["b-name","b-brand","b-ig","b-phone"].forEach(id=>$(id).addEventListener("input",e=>{e.target.classList.toggle("good",e.target.value.trim().length>(id==="b-phone"?6:1));progress()}));
+$("optbtn").addEventListener("click",e=>{const box=$("optbox");box.hidden=!box.hidden;e.currentTarget.setAttribute("aria-expanded",String(!box.hidden));e.currentTarget.firstChild.textContent=box.hidden?"+ Add more about your brand ":"− Hide extra details "});
+$("spend").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const on=b.getAttribute("aria-pressed")!=="true";[...$("spend").children].forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed",String(on));st.spend=on?b.textContent:""});
+$("bform").addEventListener("submit",e=>{
+ e.preventDefault();
+ const v=id=>$(id).value.trim();
+ const miss=["b-name","b-brand","b-ig","b-phone"].find(id=>!v(id));
+ if(miss){$("berr").textContent="Please add your name, brand, Instagram and WhatsApp number.";$(miss).focus();return}
+ const ig=igUser();if(!/^[a-z0-9._]{1,30}$/.test(ig)){$("berr").textContent="Please check your Instagram username.";$("b-ig").focus();return}
+ if(fullPhone().replace(/\D/g,"").length<8||v("b-phone").replace(/\D/g,"").length<6){$("berr").textContent="Please check your WhatsApp number.";$("b-phone").focus();return}
+ if(v("b-email")&&!/^\S+@\S+\.\S+$/.test(v("b-email"))){$("berr").textContent="Please check your email address.";$("b-email").focus();return}
+ $("berr").textContent="";st.done=Math.max(st.done,3);
+ const rows=[["When",fFull(st.slot)],["Time zone",zn()],["Name",v("b-name")],["Brand",v("b-brand")],["Instagram","@"+igUser()],["WhatsApp",fullPhone()]];
+ $("sum").innerHTML=rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("");
+ const msg=["Hi OIA Media, I'd like to book the free 1-hour consultation."," ",
+  "Time: "+fFull(st.slot)+" ("+zn()+")","Cairo time: "+fFull(st.slot,HOST),
+  "Name: "+v("b-name"),"Brand: "+v("b-brand"),"Instagram: @"+igUser()+" (instagram.com/"+igUser()+")","WhatsApp: "+fullPhone(),
+  v("b-email")?"Email: "+v("b-email"):"",st.spend?"Monthly ad spend: "+st.spend:"",v("b-msg")?"Goal: "+v("b-msg"):""].filter(Boolean).join("\n");
+ $("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+ $("sent").hidden=true;go(4);
+});
+$("wa").addEventListener("click",()=>{st.done=4;$("sent").hidden=false;$("fill").style.width="100%"});
+
+
+/* phone country: guessed from the visitor's IP (ipapi.co), instantly pre-filled from their time zone, always changeable */
+const CC=[["SA","Saudi Arabia","966","5x xxx xxxx"],["EG","Egypt","20","10x xxx xxxx"],["AE","United Arab Emirates","971","5x xxx xxxx"],["KW","Kuwait","965","xxxx xxxx"],["QA","Qatar","974","xxxx xxxx"],["BH","Bahrain","973","xxxx xxxx"],["OM","Oman","968","9xxx xxxx"],["JO","Jordan","962","7x xxx xxxx"],
+ ["DZ","Algeria","213"],["AU","Australia","61"],["AT","Austria","43"],["BE","Belgium","32"],["BR","Brazil","55"],["CA","Canada","1"],["CN","China","86"],["CY","Cyprus","357"],["DK","Denmark","45"],["FI","Finland","358"],["FR","France","33"],["DE","Germany","49"],["GR","Greece","30"],["IN","India","91"],["ID","Indonesia","62"],["IQ","Iraq","964"],["IE","Ireland","353"],["IT","Italy","39"],["JP","Japan","81"],["LB","Lebanon","961"],["LY","Libya","218"],["MY","Malaysia","60"],["MA","Morocco","212"],["NL","Netherlands","31"],["NZ","New Zealand","64"],["NG","Nigeria","234"],["NO","Norway","47"],["PK","Pakistan","92"],["PS","Palestine","970"],["PH","Philippines","63"],["PL","Poland","48"],["PT","Portugal","351"],["RU","Russia","7"],["SG","Singapore","65"],["ZA","South Africa","27"],["KR","South Korea","82"],["ES","Spain","34"],["SD","Sudan","249"],["SE","Sweden","46"],["CH","Switzerland","41"],["SY","Syria","963"],["TN","Tunisia","216"],["TR","Turkey","90"],["UA","Ukraine","380"],["GB","United Kingdom","44"],["US","United States","1"],["YE","Yemen","967"]];
+const TOP=8;
+const flag=iso=>String.fromCodePoint(...[...iso].map(c=>127397+c.charCodeAt(0)));
+const TZC={"Africa/Cairo":"EG","Asia/Riyadh":"SA","Asia/Dubai":"AE","Asia/Kuwait":"KW","Asia/Qatar":"QA","Asia/Bahrain":"BH","Asia/Muscat":"OM","Asia/Amman":"JO","Asia/Beirut":"LB","Asia/Baghdad":"IQ","Europe/Istanbul":"TR","Europe/London":"GB","Africa/Casablanca":"MA","Africa/Tunis":"TN","Africa/Algiers":"DZ","Asia/Karachi":"PK","Asia/Kolkata":"IN","Europe/Paris":"FR","Europe/Berlin":"DE","America/New_York":"US","America/Chicago":"US","America/Los_Angeles":"US","America/Toronto":"CA"};
+let ccSel=null,ccPicked=false,ccAct=-1;
+const ccFind=iso=>CC.find(c=>c[0]===iso);
+const setCC=(iso,how)=>{const c=ccFind(iso)||CC[0];ccSel=c;$("ccflag").textContent=flag(c[0]);$("cccode").textContent="+"+c[2];$("b-phone").placeholder=c[3]||"Phone number";$("cc").setAttribute("aria-label","Country code: "+c[1]+" +"+c[2]+". Change");
+ $("ccnote").textContent=how==="ip"?"Country detected from your location. Tap the flag to change it.":how==="tz"?"Country set from your time zone. Tap the flag to change it.":""};
+const igUser=()=>{let u=$("b-ig").value.trim();const m=/instagram\.com\/([^/?#\s]+)/i.exec(u);if(m)u=m[1];return u.replace(/^@+/,"").replace(/\s+/g,"").toLowerCase()};
+$("b-ig").addEventListener("blur",()=>{const u=igUser();if(u&&/^[a-z0-9._]{1,30}$/.test(u))$("b-ig").value=u});
+const fullPhone=()=>{let n=$("b-phone").value.trim();if(n.startsWith("+")||n.startsWith("00"))return "+"+n.replace(/^\+|^00/,"").replace(/[^\d ]/g,"").trim();n=n.replace(/[^\d ]/g,"").trim().replace(/^0+/,"");return "+"+ccSel[2]+" "+n};
+const renderCC=()=>{const q=$("ccq").value.trim().toLowerCase().replace(/^\+/,"");
+ const list=CC.map((c,i)=>({c,i})).filter(({c})=>!q||c[1].toLowerCase().includes(q)||c[2].startsWith(q)||c[0].toLowerCase()===q);
+ let h="";list.forEach(({c,i},k)=>{if(!q&&i===TOP)h+='<li class="sep" role="presentation"></li>';h+=`<li role="option" id="cco${k}" data-iso="${c[0]}" aria-selected="${ccSel&&ccSel[0]===c[0]}"${k===ccAct?' class="act"':""}><span class="fl">${flag(c[0])}</span><span>${esc(c[1])}</span><small>+${c[2]}</small></li>`});
+ $("cclist").innerHTML=h||'<li style="cursor:default;color:var(--slate)">No match</li>'};
+const openCC=o=>{$("ccpop").hidden=!o;$("cc").setAttribute("aria-expanded",String(o));if(o){ccAct=-1;$("ccq").value="";renderCC();$("ccq").focus();const sel=$("cclist").querySelector('[aria-selected="true"]');if(sel)sel.scrollIntoView({block:"nearest"})}};
+const pickCC=iso=>{ccPicked=true;setCC(iso,"");openCC(false);$("b-phone").focus()};
+$("cc").addEventListener("click",()=>openCC($("ccpop").hidden));
+$("ccq").addEventListener("input",()=>{ccAct=0;renderCC()});
+$("ccq").addEventListener("keydown",e=>{const items=[...$("cclist").querySelectorAll("li[data-iso]")];
+ if(e.key==="ArrowDown"){e.preventDefault();ccAct=Math.min(items.length-1,ccAct+1);renderCC()}
+ else if(e.key==="ArrowUp"){e.preventDefault();ccAct=Math.max(0,ccAct-1);renderCC()}
+ else if(e.key==="Enter"){e.preventDefault();const it=items[Math.max(0,ccAct)];if(it)pickCC(it.dataset.iso)}
+ else if(e.key==="Escape"){openCC(false);$("cc").focus()}
+ const a=$("cclist").querySelector(".act");if(a)a.scrollIntoView({block:"nearest"})});
+$("cclist").addEventListener("click",e=>{const li=e.target.closest("li[data-iso]");if(li)pickCC(li.dataset.iso)});
+document.addEventListener("click",e=>{if(!$("ccpop").hidden&&!e.target.closest(".phone"))openCC(false)});
+setCC(TZC[Intl.DateTimeFormat().resolvedOptions().timeZone]||"SA",TZC[Intl.DateTimeFormat().resolvedOptions().timeZone]?"tz":"");
+(async()=>{try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),3500);const r=await fetch("https://ipapi.co/country/",{signal:ctl.signal});clearTimeout(t);const iso=(await r.text()).trim().toUpperCase();if(!ccPicked&&/^[A-Z]{2}$/.test(iso)&&ccFind(iso))setCC(iso,"ip")}catch(e){}})();
+renderDays();progress();
+}
+</script>
+</body>
+</html>
