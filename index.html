@@ -240,7 +240,7 @@ nav.main a:hover{color:#fff;background:var(--panel)}
 .clients{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(36px,5vw,56px)}
 .cl{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:32px 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .cl .lg{height:64px;display:grid;place-items:center;margin-bottom:16px}
-.cl .lg img{max-height:56px;max-width:150px;width:auto;object-fit:contain;filter:brightness(0) invert(1)}
+.cl .lg img{height:calc(var(--h,56)*1px);max-height:56px;max-width:150px;width:auto;object-fit:contain;filter:brightness(0) invert(1)}
 .cl .lg .wm{font-size:22px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .cl .cn{font-size:18px;font-weight:700;margin-bottom:2px}
 .cl p{font-size:14px;color:var(--soft)}
@@ -314,6 +314,11 @@ footer{background:#041640;color:var(--dim);font-size:13px;padding-block:36px 40p
 @media(max-width:1000px){.team{grid-template-columns:repeat(2,minmax(0,300px))}.ops,.clients{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{grid-template-columns:repeat(2,minmax(0,1fr))}.fam .intro{grid-column:1/-1}}
 @media(max-width:860px){.hgrid,.about,.main-svc,.call,.cgrid,.team-text{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.st.big{grid-column:1/-1;grid-row:auto;min-height:0;gap:24px}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.orb{max-width:270px}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.svc,.ops,.fam,form{grid-template-columns:minmax(0,1fr)}.team,.clients{grid-template-columns:repeat(2,minmax(0,1fr))}.gnav{display:none}.swipe{display:block}.card .in{grid-template-columns:minmax(0,1fr)}.card .roas{font-size:56px}.chip.a{left:0}.chip.b{right:0}.pl{font-size:18px;gap:10px}.pl svg{width:28px;height:28px}.plat{gap:22px 16px}.st{padding:22px}}
+/* client cards: centre the last row, compact on phones */
+.clients{display:flex;flex-wrap:wrap;justify-content:center}
+.clients .cl{flex:0 0 calc((100% - 36px)/4);min-width:0}
+@media(max-width:1000px){.clients .cl{flex-basis:calc((100% - 12px)/2)}}
+@media(max-width:560px){.clients .cl{padding:20px 10px;border-radius:18px}.lg{height:44px;margin-bottom:10px}.lg img{height:calc(var(--h,56)*.72px);max-width:112px}.cn{font-size:15px}.cl p{font-size:12px}}
 </style>
 </head>
 <body>
@@ -568,21 +573,21 @@ const clients=[
  {name:"Mentality",ind:"Clinic",where:"UAE",logo:"assets/clients/mentality.png"},
  {name:"Edutudy",ind:"Education",where:"Turkey",logo:"assets/clients/edutudy.png"},
  {name:"Allemny",ind:"Education",where:"Kuwait",logo:"assets/clients/allemny.png"},
- {name:"Loiré",logo:"assets/clients/loire.png",h:26,stripOnly:true},
- {name:"Qimam Care",logo:"assets/clients/qimam.png",h:44,stripOnly:true},
- {name:"Almaa",logo:"assets/clients/almaa.png",h:30,stripOnly:true},
- {name:"Dominance Men",logo:"assets/clients/dominance.png",h:24,stripOnly:true},
- {name:"Libsa",logo:"assets/clients/libsa.png",h:20,stripOnly:true},
- {name:"Anime Club",logo:"assets/clients/animeclub.png",h:28,stripOnly:true},
- {name:"Prof. Talaat Elsamny",logo:"assets/clients/drtalaat.png",h:46,stripOnly:true},
- {name:"Zain Dentofacial Clinic",logo:"assets/clients/zain.png",h:40,stripOnly:true},
- {name:"Nafs",logo:"assets/clients/nafs.png",h:36,stripOnly:true},
- {name:"Xplain",logo:"assets/clients/xplain.png",h:42,stripOnly:true}
+ {name:"Loiré",ind:"Fashion",logo:"assets/clients/loire.png",h:26},
+ {name:"Qimam Care",ind:"Medical complex",where:"KSA",logo:"assets/clients/qimam.png",h:44},
+ {name:"Almaa",ind:"Fashion",logo:"assets/clients/almaa.png",h:30},
+ {name:"Dominance Men",ind:"Men's self-care",where:"Egypt",logo:"assets/clients/dominance.png",h:24},
+ {name:"Libsa",ind:"Fashion",logo:"assets/clients/libsa.png",h:20},
+ {name:"Anime Club",ind:"Anime store",logo:"assets/clients/animeclub.png",h:28},
+ {name:"Prof. Talaat Elsamny",ind:"ENT clinic",where:"Egypt",logo:"assets/clients/drtalaat.png",h:46},
+ {name:"Zain Dentofacial Clinic",ind:"Dental clinic",where:"Egypt",logo:"assets/clients/zain.png",h:40},
+ {name:"Nafs",ind:"E-commerce",logo:"assets/clients/nafs.png",h:36},
+ {name:"Xplain",ind:"Kids' learning app",logo:"assets/clients/xplain.png",h:42}
 ];
-const mark=(c,strip)=>c.logo?`<img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy"${strip&&c.h?` style="height:${c.h}px"`:""}>`:`<span class="wm">${esc(c.name)}</span>`;
+const mark=(c,strip)=>c.logo?`<img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy"${strip?(c.h?` style="height:${c.h}px"`:""):` style="--h:${c.h?Math.min(56,Math.round(c.h*1.3)):56}"`}>`:`<span class="wm">${esc(c.name)}</span>`;
 const one=clients.map(c=>`<div class="logo" title="${esc(c.name)}">${mark(c,1)}</div>`).join("");
 document.getElementById("track").innerHTML=one+`<div aria-hidden="true" style="display:contents">${one}</div>`;
-document.getElementById("clients").innerHTML=clients.filter(c=>!c.stripOnly).map(c=>`<div class="cl rv"><div class="lg">${mark(c)}</div><h3 class="cn">${esc(c.name)}</h3><p>${esc(c.ind)} · ${esc(c.where)}</p></div>`).join("");
+document.getElementById("clients").innerHTML=clients.map(c=>`<div class="cl rv"><div class="lg">${mark(c)}</div><h3 class="cn">${esc(c.name)}</h3><p>${esc(c.ind)}${c.where?` · ${esc(c.where)}`:""}</p></div>`).join("");
 
 const team=[["Omar Umran","CEO and founder","assets/team/omar.webp"],["Abdelrahman M.","Sales","assets/team/abdelrahman.webp"]];
 const ini=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
