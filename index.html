@@ -359,10 +359,10 @@ footer{background:#041640;color:var(--dim);font-size:13px;padding-block:36px 40p
 <header>
   <div class="bar wrap">
     <a class="lock" href="#home" aria-label="OIA Media home"><img src="assets/logo-white.png" alt="OIA" width="600" height="305"><span>Media</span></a>
-    <nav class="main" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#results">Results</a><a href="#contact">Contact</a></nav>
+    <nav class="main" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#results">Results</a><a href="#call">Contact</a></nav>
     <a class="pill" href="booking.html">Free consultation</a>
     <details class="menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg></summary>
-      <nav aria-label="Mobile"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#results">Results</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Mobile"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#results">Results</a><a href="#call">Contact</a></nav>
     </details>
   </div>
 </header>
@@ -519,40 +519,6 @@ footer{background:#041640;color:var(--dim);font-size:13px;padding-block:36px 40p
   </div>
 </section>
 
-<!-- 10. Contact / get hired -->
-<section class="sec" id="contact" aria-labelledby="coh">
-  <div class="wrap cgrid">
-    <div>
-      <p class="label">Get in touch</p>
-      <h2 class="h2" id="coh">We do great things together.</h2>
-      <p class="sub">Tell us about your brand and we'll come back with a time for your free call.</p>
-      <div class="reach">
-        <div><span>WhatsApp and phone</span><a href="https://wa.me/201015870312">+20 101 587 0312</a></div>
-        <div><span>Email</span><a href="mailto:oiamediaofficial@gmail.com">oiamediaofficial@gmail.com</a></div>
-      </div>
-      <div class="bkw left">
-      <a class="bk" href="booking.html">
-        <span class="bkr" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" class="b0"/><circle cx="30" cy="30" r="26" class="b1"/></svg><svg class="bkc" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2.2 2.2L15.5 13"/></svg></span>
-        <span class="bkt"><b>Book your free call</b><small>1 hour, free. Pick a day and time.</small></span>
-        <span class="bkg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-      </div>
-      <div class="hire"><h3>Get hired</h3><p>Want to join the team? Send us your CV and portfolio.</p><a class="more" href="mailto:oiamediaofficial@gmail.com?subject=Job%20application">Join our team</a></div>
-    </div>
-    <form id="lead" novalidate>
-      <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-      <div><label for="f-brand">Brand</label><input id="f-brand" name="brand" autocomplete="organization" required></div>
-      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div><label for="f-phone">WhatsApp number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-      <div><label for="f-market">Main market</label><select id="f-market" name="market"><option>Egypt</option><option>Saudi Arabia</option><option>UAE</option><option>Other</option></select></div>
-      <div><label for="f-spend">Monthly ad spend</label><select id="f-spend" name="spend"><option>Under $2,000</option><option>$2,000 to $10,000</option><option>$10,000 to $50,000</option><option>Over $50,000</option></select></div>
-      <div class="full"><label for="f-msg">What do you want to grow?</label><textarea id="f-msg" name="message"></textarea></div>
-      <div class="full"><button class="cta" type="submit"><b>Send on WhatsApp</b></button></div>
-      <p class="status" id="status" role="status"></p>
-    </form>
-  </div>
-</section>
-
 <!-- 11. Sub-brands, small -->
 <section class="family" aria-labelledby="fh">
   <div class="wrap fam">
@@ -567,7 +533,7 @@ footer{background:#041640;color:var(--dim);font-size:13px;padding-block:36px 40p
   <div class="wrap">
     <div class="fcols">
       <div><h4>Menu</h4><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a></div>
-      <div><h4>Get in touch</h4><a href="#contact">Contact us</a><a href="#contact">Get hired</a><a href="https://wa.me/201015870312">+20 101 587 0312</a></div>
+      <div id="jobs"><h4>Get in touch</h4><a href="#call">Contact us</a><a href="mailto:oiamediaofficial@gmail.com?subject=Job%20application">Get hired</a><a href="https://wa.me/201015870312">+20 101 587 0312</a></div>
       <div><h4>Get social</h4><a href="https://wa.me/201015870312">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=61556020247187">Facebook</a><a href="https://www.linkedin.com/in/oia-media-837a482b4/">LinkedIn</a><a href="https://www.instagram.com/oiamedia.ar/">Instagram</a><a href="https://www.tiktok.com/@oiamedia">TikTok</a><a href="https://twitter.com/oiamedia_">X</a></div>
       <div><h4>OIA</h4><a href="#fh">OIA Studio</a><a href="#fh">OIA Academy</a></div>
     </div>
@@ -720,17 +686,6 @@ setTimeout(()=>{show(0);play()},350);
 
 /* booking buttons: the glow follows the pointer */
 document.querySelectorAll(".bk").forEach(b=>b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.setProperty("--x",e.clientX-r.left+"px");b.style.setProperty("--y",e.clientY-r.top+"px")}));
-/* contact form: sends the request to OIA on WhatsApp */
-const form=document.getElementById("lead"),st=document.getElementById("status");
-form.addEventListener("submit",e=>{
- e.preventDefault();
- const miss=[...form.querySelectorAll("[required]")].filter(i=>!i.value.trim()||(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(i.value)));
- if(miss.length){st.style.color="#d2461b";st.textContent="Please fill in your name, brand and a valid email.";miss[0].focus();return}
- const g=id=>document.getElementById(id).value.trim();
- const msg=["Hi OIA Media, I'd like to talk about growing my brand."," ","Name: "+g("f-name"),"Brand: "+g("f-brand"),"Email: "+g("f-email"),g("f-phone")?"WhatsApp: "+g("f-phone"):"","Main market: "+g("f-market"),"Monthly ad spend: "+g("f-spend"),g("f-msg")?"Goal: "+g("f-msg"):""].filter(Boolean).join("\n");
- window.open("https://wa.me/201015870312?text="+encodeURIComponent(msg),"_blank","noopener");
- st.style.color="";st.textContent="Opening WhatsApp with your message. Press send there and we'll reply soon.";
-});
 document.querySelectorAll(".menu nav a").forEach(a=>a.addEventListener("click",()=>a.closest("details").open=false));
 
 /* reveal on scroll */
