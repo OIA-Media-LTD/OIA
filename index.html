@@ -142,19 +142,16 @@ nav.main a:hover{color:#fff;background:var(--panel)}
 @media(max-width:560px){.dbig b{font-size:46px}.dto{font-size:15px;font-weight:600;color:var(--soft)}}
 @media(max-width:560px){.team{gap:12px}.tm{padding:24px 12px}.tm .av{width:104px;height:104px}.tm h3{font-size:17px}}
 /* years in business band */
-.yrs{position:relative;overflow:hidden}
-.yrs::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 60% at 18% 50%,rgba(29,77,255,.42),transparent 72%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%)}
-.yrs[hidden]{display:none}
-.yin{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);padding-block:clamp(48px,7vw,88px)}
-.ybig{display:flex;align-items:flex-start;line-height:.85;font-weight:800;letter-spacing:-.06em}
-.ybig b{font-size:clamp(110px,16vw,200px);font-variant-numeric:tabular-nums}
-.ybig span{font-size:clamp(48px,7vw,90px);color:var(--signal);margin-left:4px}
-.ytxt h2{font-size:clamp(26px,3.4vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:800;max-width:16em}
-.ytxt p{color:var(--soft);font-size:17px;margin-top:12px}
-.yring{position:absolute;right:-4%;top:50%;width:min(40vw,460px);transform:translateY(-50%);opacity:.07;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 5%,#000 35%,#000 65%,transparent 95%);mask-image:linear-gradient(180deg,transparent 5%,#000 35%,#000 65%,transparent 95%)}
-.yring circle{fill:none;stroke:#fff;stroke-width:18}
+.abt{overflow:hidden}
+.abt::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(48% 60% at 16% 46%,rgba(29,77,255,.42),transparent 72%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%)}
+.abt>.wrap{position:relative}
+@media(max-width:860px){.abt::before{background:radial-gradient(90% 34% at 20% 26%,rgba(29,77,255,.42),transparent 72%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 70%,transparent 100%)}}
+.ybig{display:flex;align-items:flex-start;line-height:.85;font-weight:800;letter-spacing:-.06em;margin-top:28px}
+.ybig b{font-size:clamp(150px,21vw,270px);font-variant-numeric:tabular-nums}
+.ybig span{font-size:clamp(64px,9vw,116px);color:var(--signal);margin-left:6px}
+.ycap{font-size:clamp(20px,2.2vw,26px);line-height:1.25;letter-spacing:-.02em;font-weight:700;max-width:16em;margin-top:24px}
+.ysub{color:var(--soft);font-size:15px;margin-top:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:560px){.yin{grid-template-columns:minmax(0,1fr);text-align:left;gap:12px}.yring{width:80vw;right:-30%}}
 /* client logo strip, first thing under the headline */
 .trusted{position:relative;margin-top:clamp(36px,4vw,56px);padding-block:24px 36px}
 .trusted::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent)}
@@ -180,9 +177,10 @@ nav.main a:hover{color:#fff;background:var(--panel)}
 .stats-note{font-size:13px;color:var(--dim);margin-top:18px}
 /* 3 about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.about .body .h2{margin-bottom:24px}
 .about .body p{font-size:18px;color:var(--soft);line-height:1.65}
 .about .body p+p{margin-top:16px}
-.boost{margin-top:32px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.boost{margin-top:32px;border-top:1px solid var(--line);padding-top:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .boost h3{font-size:20px;font-weight:700}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
 .facts div{border-top:1px solid var(--line);padding-top:14px}
@@ -417,30 +415,23 @@ footer{background:#041640;color:var(--dim);font-size:13px;padding-block:36px 40p
   </div>
 </section>
 
-<!-- Years in business band: the number is worked out from the founding date in the script -->
-<section class="yrs" id="yrs" aria-labelledby="yh" hidden>
-  <div class="wrap yin">
-    <div class="ybig" aria-hidden="true"><b id="ynum">0</b><span>+</span></div>
-    <div class="ytxt">
-      <h2 id="yh"><span class="sr" id="ysr"></span>Years growing brands across Egypt and the Gulf.</h2>
-      <p id="ysince"></p>
-    </div>
-    <svg class="yring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80"/></svg>
-  </div>
-</section>
-
-<!-- 3. About us -->
-<section class="sec" id="about" aria-labelledby="ah">
+<!-- 3. About us, with years in business: the number is worked out from the founding date in the script -->
+<section class="sec abt" id="about" aria-labelledby="ah">
   <div class="wrap about">
-    <div>
+    <div class="yside">
       <p class="label">About us</p>
-      <h2 class="h2" id="ah">A growth marketing company, not an ad agency.</h2>
+      <div id="yrs" hidden>
+        <div class="ybig" aria-hidden="true"><b id="ynum">0</b><span>+</span></div>
+        <p class="ycap"><span class="sr" id="ysr"></span>Years growing brands across Egypt and the Gulf.</p>
+        <p class="ysub" id="ysince"></p>
+      </div>
       <div class="facts">
         <div><b>2022</b><span>Founded on 7 March</span></div>
         <div><b>Egypt</b><span>Headquarters</span></div>
       </div>
     </div>
     <div class="body rv">
+      <h2 class="h2" id="ah">A growth marketing company, not an ad agency.</h2>
       <p>We believe digital marketing can transform businesses of every size. Since 2022 we've helped brands grow by working on every part of the business, not only the ads.</p>
       <p>If we can't measure it, we don't promise it. We report the bad weeks as clearly as the good ones, then say what we'll change.</p>
       <div class="boost"><h3>Need a boost for your company?</h3><a class="cta" href="booking.html"><b>Contact the team</b><span>Free consultation for your brand</span></a></div>
@@ -642,7 +633,7 @@ const FOUNDED=new Date(2022,2,7); /* 7 March 2022 */
 if(FOUNDED){
  const sec=document.getElementById("yrs"),n=document.getElementById("ynum"),now=new Date(),yrs=now.getFullYear()-FOUNDED.getFullYear()-((now.getMonth()<FOUNDED.getMonth()||(now.getMonth()===FOUNDED.getMonth()&&now.getDate()<FOUNDED.getDate()))?1:0);
  document.getElementById("ysr").textContent=yrs+"+ ";
- document.getElementById("ysince").textContent="Since March "+FOUNDED.getFullYear()+", for fashion, food, education and e-commerce brands.";
+ document.getElementById("ysince").textContent="Fashion, food, education and e-commerce.";
  sec.hidden=false;
  const run=()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches){n.textContent=yrs;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);n.textContent=Math.round(yrs*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();io.disconnect()}},{threshold:.4});io.observe(sec)}else run();
