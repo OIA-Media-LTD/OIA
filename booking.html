@@ -96,6 +96,7 @@ button{font-family:inherit}
 .day .tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:var(--blue);background:var(--tint);border-radius:99px;padding:2px 8px}
 .day.sel{border-color:var(--blue);background:var(--blue);color:#fff}
 .day.sel small,.day.sel span{color:#dfe6fa}
+.day.sel .tag{background:#fff;color:var(--blue)}
 .more{margin-top:16px;background:none;border:0;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer;padding:8px 0}
 
 /* step 2: times */
@@ -204,12 +205,11 @@ input.good{border-color:var(--signal)}
     <span class="price"><s>$50</s> Free</span>
     </div>
     <div class="hm">
-    <p>This session is usually priced at <b>$50 USD</b>, but we're <b>making it free</b> as a special exception to review your brand and explore whether there's a potential partnership with our agency.</p>
-    <p>We'll also provide real value by sharing suggestions and practical ideas to help <b>solve your brand's challenges</b>. The call is designed to understand your business, discuss opportunities, and see how we can support your growth.</p>
+    <p>Usually <b>$50 USD</b>, now <b>free</b>. We'll review your brand and see if we're a good fit to work together.</p>
     <ul class="gets">
-      <li>A review of your brand and its challenges</li>
-      <li>Practical suggestions you can use</li>
-      <li>Where your growth opportunities are</li>
+      <li>Your brand's challenges</li>
+      <li>Practical ideas to use</li>
+      <li>Your growth opportunities</li>
     </ul>
     <div class="facts"><span>1 hour</span><span>Video call</span><span>No cost</span></div>
     </div>
@@ -287,11 +287,11 @@ input.good{border-color:var(--signal)}
     </section>
   </main>
 </div>
-<p class="foot">Available Sunday to Thursday, 3:30 to 6:30 pm Cairo time.</p>
+<p class="foot">Available Tuesday, Wednesday, Thursday and Saturday, 2:30 to 5:30 pm Cairo time.</p>
 
 <script>
 {
-const HOST="Africa/Cairo",FIRST=15*60+30,LAST=18*60+30,STEP=30,NOTICE_H=4,WA="201015870312";
+const HOST="Africa/Cairo",DAYS=[2,3,4,6]/* Tue, Wed, Thu, Sat */,FIRST=14*60+30,LAST=17*60+30,STEP=30,NOTICE_H=4,WA="201015870312";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const offset=(tz,d)=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(d).map(x=>[x.type,x.value]));return Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)-d.getTime())/60000)};
@@ -301,7 +301,7 @@ const zones=[[local,local.split("/").pop().replace(/_/g," ")+" (your time)"],["A
 $("tz").innerHTML=zones.map(z=>`<option value="${esc(z[0])}">${esc(z[1])}</option>`).join("");
 let tz=zones[0][0];
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const slotsFor=day=>{const w=day.getDay();if(w===5||w===6)return[];const out=[];for(let t=FIRST;t<=LAST;t+=STEP){const at=cairo(day.getFullYear(),day.getMonth(),day.getDate(),Math.floor(t/60),t%60);if(at.getTime()>=now.getTime()+NOTICE_H*3600e3)out.push(at)}return out};
+const slotsFor=day=>{const w=day.getDay();if(!DAYS.includes(w))return[];const out=[];for(let t=FIRST;t<=LAST;t+=STEP){const at=cairo(day.getFullYear(),day.getMonth(),day.getDate(),Math.floor(t/60),t%60);if(at.getTime()>=now.getTime()+NOTICE_H*3600e3)out.push(at)}return out};
 const avail=[];for(let i=0;avail.length<30&&i<90;i++){const d=new Date(today);d.setDate(d.getDate()+i);if(slotsFor(d).length)avail.push(d)}
 let shown=9;
 const st={step:1,done:0,day:null,slot:null,spend:""};
